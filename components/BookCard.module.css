@@ -1,0 +1,144 @@
+/* 카드 뒤집기: perspective(원근) + rotateY(세로축 회전) */
+.card {
+  perspective: 1000px;
+  aspect-ratio: 2 / 3;
+  cursor: pointer;
+  outline: none;
+}
+
+.inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.flipped .inner {
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  backface-visibility: hidden; /* 뒤집혔을 때 반대쪽 면은 숨겨요 */
+  box-shadow: 0 6px 14px rgba(60, 40, 20, 0.18);
+}
+
+.front {
+  overflow: hidden;
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: #fffdf8;
+  padding: 12px;
+  overflow-y: auto;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 앞면 위에 붙는 작은 표시들 */
+.badge,
+.visibility,
+.waiting {
+  position: absolute;
+  background: rgba(255, 253, 248, 0.92);
+  border-radius: 999px;
+  font-size: 11px;
+  padding: 2px 8px;
+}
+.badge { top: 8px; right: 8px; }
+.visibility { top: 8px; left: 8px; }
+.waiting { bottom: 8px; left: 8px; right: 8px; text-align: center; }
+
+.meta { font-weight: 700; }
+.month { color: var(--ink-soft); }
+.oneLine { font-family: var(--font-serif); font-size: 13px; }
+
+/* 빨간 인주 도장 */
+.stampArea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 34px;
+  align-items: center;
+}
+.stamp {
+  color: var(--stamp);
+  border: 2px solid var(--stamp);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  transform: rotate(-12deg);
+  opacity: 0.85;
+}
+.empty { color: var(--ink-soft); }
+
+/* 마스킹테이프로 붙인 후기 메모 */
+.memo {
+  position: relative;
+  background: #fff6c9;
+  padding: 14px 10px 8px;
+  margin-top: 6px;
+  transform: rotate(-1deg);
+}
+.memo small { display: block; margin-top: 6px; color: var(--ink-soft); }
+.tape {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 56px;
+  height: 16px;
+  transform: translateX(-50%) rotate(3deg);
+  background: rgba(200, 85, 61, 0.35);
+}
+
+.write { display: flex; flex-direction: column; gap: 6px; }
+.write textarea {
+  width: 100%;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px;
+  resize: vertical;
+}
+
+.actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.actions button,
+.write button {
+  font: inherit;
+  border: 1px solid var(--ink);
+  background: transparent;
+  border-radius: 999px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.write button:disabled { opacity: 0.4; cursor: default; }
+.actions .on {
+  background: var(--stamp);
+  border-color: var(--stamp);
+  color: #fff;
+}
+
+.visSelect {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--ink-soft);
+}
+.visSelect select { font: inherit; }
