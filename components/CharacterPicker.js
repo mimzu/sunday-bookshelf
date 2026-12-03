@@ -24,7 +24,7 @@ export default function CharacterPicker() {
             className={`pick ${on ? "on" : ""}`}
             onClick={() => {
               app.setCharacter(type);
-              toast(`${c.name}(으)로 바꿨어요 ⛄`);
+              toast(`${c.name}(으)로 바꿨어요`);
             }}
           >
             <Snowman type={type} color={color} size={64} />

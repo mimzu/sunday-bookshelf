@@ -110,7 +110,7 @@ export default function SettingsPage() {
             <small>미리보기에서는 다른 이웃으로 바꿔서 둘러볼 수 있어요</small>
           </span>
           <Link className="btn small" href="/login">
-            로그인 · 계정 바꾸기
+            계정 바꾸기
           </Link>
         </div>
         <div className="setting-row">

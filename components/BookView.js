@@ -48,22 +48,22 @@ export default function BookView() {
           </p>
           <div className="btn-row">
             {mine ? (
-              <span className="chip">📚 내 서재에 있어요</span>
+              <span className="chip">내 서재에 있음 ✓</span>
             ) : (
               <button className="btn primary" onClick={() => setAddOpen(true)}>
-                🖍 나도 읽었어 · 서재에 꽂기
+                나도 읽었어
               </button>
             )}
             {!mine &&
               (app.inBucket(book.id) ? (
-                <span className="chip">📋 버킷리스트에 있어요</span>
+                <span className="chip">버킷리스트에 있음 ✓</span>
               ) : (
-                <button className="btn" onClick={() => { app.addToBucket(book); toast("2027 버킷리스트에 담았어요"); }}>
-                  📚 버킷리스트에 담기
+                <button className="btn" onClick={() => { app.addToBucket(book); toast("버킷리스트에 담았어요"); }}>
+                  읽고 싶어요
                 </button>
               ))}
             <button className="btn" onClick={() => setRecOpen(true)}>
-              💌 친구에게 추천
+              추천
             </button>
           </div>
         </div>
@@ -71,7 +71,7 @@ export default function BookView() {
 
       <h2 className="section-title">이 책을 읽은 이웃</h2>
       {readers.length === 0 ? (
-        <p className="locked">아직 이 책을 꽂은 이웃이 없어요. 첫 번째가 되어 보세요!</p>
+        <p className="locked">아직 이 책을 읽은 이웃이 없어요.</p>
       ) : (
         <ul className="reader-list">
           {readers.map((i) => (
@@ -91,7 +91,7 @@ export default function BookView() {
 
       <h2 className="section-title">후기 모음 {reviews.length > 0 && `· ${reviews.length}`}</h2>
       {reviews.length === 0 ? (
-        <p className="locked">아직 박제된 후기가 없어요. 이 책을 읽은 이웃의 카드에서 &ldquo;후기 궁금해요!&rdquo;를 눌러 보세요.</p>
+        <p className="locked">아직 후기가 없어요.</p>
       ) : (
         <div className="memo-grid">
           {reviews.map((i) => (

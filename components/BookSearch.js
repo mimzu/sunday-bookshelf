@@ -7,7 +7,7 @@ import { useApp } from "@/components/AppProvider";
 import BookCover from "@/components/BookCover";
 import { searchBooks } from "@/lib/bookSearch";
 
-export default function BookSearch({ onSelect, placeholder = "책 제목이나 작가로 검색" }) {
+export default function BookSearch({ onSelect, placeholder = "책 제목·작가 검색" }) {
   const app = useApp();
   const [q, setQ] = useState("");
   const [results, setResults] = useState([]);
@@ -44,14 +44,14 @@ export default function BookSearch({ onSelect, placeholder = "책 제목이나 �
         </label>
         <div className="row-end">
           <button className="btn ghost" onClick={() => setManual(false)}>
-            검색으로 돌아가기
+            뒤로
           </button>
           <button
             className="btn primary"
             disabled={!title.trim()}
             onClick={() => onSelect({ id: `c-${Date.now()}`, title: title.trim(), author: author.trim() || "작가 미상" })}
           >
-            이 책으로 하기
+            선택
           </button>
         </div>
       </div>
@@ -87,7 +87,7 @@ export default function BookSearch({ onSelect, placeholder = "책 제목이나 �
         {q.trim() && results.length === 0 && <li className="hint">검색 결과가 없어요</li>}
       </ul>
       <button className="link-btn" onClick={() => setManual(true)}>
-        찾는 책이 없나요? 직접 입력하기
+        찾는 책이 없나요? 직접 입력
       </button>
     </div>
   );

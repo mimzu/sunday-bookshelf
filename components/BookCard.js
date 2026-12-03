@@ -50,18 +50,22 @@ export default function BookCard({ item }) {
           {/* ── 앞면: 표지 (누르면 뒤집기) ── */}
           <button className={styles.front} onClick={() => setFlipped(true)} aria-label={`${book.title} 카드 뒤집기`} tabIndex={flipped ? -1 : 0}>
             <BookCover book={book} />
-            {itemStamps.length > 0 && <span className={styles.badge}>🔴 {itemStamps.length}</span>}
-            {isMine && (
+            {itemStamps.length > 0 && (
+              <span className={styles.badge} title={`도장 ${itemStamps.length}개`}>
+                {itemStamps.length}
+              </span>
+            )}
+            {isMine && item.visibility !== "public" && (
               <span className={styles.visibility} title={VISIBILITY[item.visibility].label}>
                 {VISIBILITY[item.visibility].icon}
               </span>
             )}
             {reviewVisible && (
               <span className={styles.pin} title="후기 있음">
-                📌
+                후기
               </span>
             )}
-            {isMine && requests.length > 0 && !review && <span className={styles.waiting}>💌 {requests.length}명 기다려요</span>}
+            {isMine && requests.length > 0 && !review && <span className={styles.waiting}>후기 요청 {requests.length}</span>}
           </button>
 
           {/* ── 뒷면: 흰 종이 ── */}
@@ -77,6 +81,7 @@ export default function BookCard({ item }) {
                   setAskAdd(false);
                 }}
                 aria-label="표지로 돌아가기"
+                title="표지로"
                 tabIndex={tab}
               >
                 ↩
@@ -94,11 +99,11 @@ export default function BookCard({ item }) {
               {itemStamps.length > MAX_STAMPS && <span className={styles.more}>+{itemStamps.length - MAX_STAMPS}</span>}
             </div>
 
-            {reviewVisible && <p className={styles.reviewPeek}>📌 {review.text}</p>}
+            {reviewVisible && <p className={styles.reviewPeek}>{review.text}</p>}
 
             {askAdd ? (
               <div className={styles.ask}>
-                <p>내 서재에도 꽂을까요?</p>
+                <p>내 서재에도 추가할까요?</p>
                 <div>
                   <button
                     tabIndex={tab}
@@ -107,7 +112,7 @@ export default function BookCard({ item }) {
                       setAddOpen(true);
                     }}
                   >
-                    꽂기
+                    추가
                   </button>
                   <button tabIndex={tab} onClick={() => setAskAdd(false)}>
                     다음에
@@ -118,17 +123,17 @@ export default function BookCard({ item }) {
               <div className={styles.actions}>
                 {!isMine && (
                   <button tabIndex={tab} className={iStamped ? styles.on : ""} onClick={stamp}>
-                    🖍 {iStamped ? "도장 찍었어요" : "나도 읽었어"}
+                    {iStamped ? "읽음 ✓" : "나도 읽었어"}
                   </button>
                 )}
                 {!isMine && !review && app.canRequestReview(item) && (
                   <button tabIndex={tab} className={iRequested ? styles.on : ""} onClick={() => app.toggleReviewRequest(item.id)}>
-                    🙋 {iRequested ? "후기 신청함" : "후기 궁금해요!"}
+                    {iRequested ? "요청함 ✓" : "후기 요청"}
                   </button>
                 )}
-                {isMine && requests.length > 0 && !review && <p className={styles.waitingLine}>💌 {requests.length}명이 후기를 기다려요</p>}
+                {isMine && requests.length > 0 && !review && <p className={styles.waitingLine}>후기 요청 {requests.length}명</p>}
                 <button tabIndex={tab} className={styles.detailBtn} onClick={() => setDetail(true)}>
-                  {isMine ? (review ? "자세히 · 후기 고치기" : "자세히 · 후기 쓰기") : "자세히 보기"}
+                  자세히
                 </button>
               </div>
             )}
@@ -137,7 +142,7 @@ export default function BookCard({ item }) {
       </div>
 
       <ItemSheet item={item} open={detail} onClose={() => setDetail(false)} />
-      <AddBookSheet open={addOpen} onClose={() => setAddOpen(false)} book={book} title="내 서재에도 꽂을까요?" />
+      <AddBookSheet open={addOpen} onClose={() => setAddOpen(false)} book={book} title="내 서재에도 추가할까요?" />
     </>
   );
 }

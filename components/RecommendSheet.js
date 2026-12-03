@@ -12,7 +12,7 @@ import { useToast } from "@/components/Toast";
 
 export default function RecommendSheet({ open, onClose, to, book }) {
   return (
-    <Sheet open={open} onClose={onClose} title="💌 책 추천 쪽지">
+    <Sheet open={open} onClose={onClose} title="책 추천">
       {open && <RecommendForm key={`${to}-${book?.id}`} to={to} book={book} onClose={onClose} />}
     </Sheet>
   );
@@ -41,7 +41,7 @@ function RecommendForm({ to: givenTo, book: givenBook, onClose }) {
           <small>{book.author}</small>
           {!givenBook && (
             <button className="link-btn" onClick={() => setBook(null)}>
-              다른 책 고르기
+              다시 고르기
             </button>
           )}
         </div>
@@ -66,7 +66,7 @@ function RecommendForm({ to: givenTo, book: givenBook, onClose }) {
       )}
 
       <label className="field">
-        쪽지 한 줄
+        한마디 (선택)
         <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={40} placeholder="예: 이거 읽고 같이 울자" />
       </label>
 
@@ -79,7 +79,7 @@ function RecommendForm({ to: givenTo, book: givenBook, onClose }) {
           disabled={!to}
           onClick={() => {
             app.recommend(to, book, note.trim());
-            toast(`${app.getUser(to).name}님 우편함에 쪽지를 넣었어요 💌`);
+            toast(`${app.getUser(to).name}님께 보냈어요`);
             onClose();
           }}
         >

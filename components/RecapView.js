@@ -32,7 +32,7 @@ export default function RecapView() {
               <h1>내 집</h1>
               <p>올해 읽은 책을 한 장으로 정리했어요. 캡처해서 연말결산 영상에 써도 좋아요.</p>
             </div>
-            <ShareButton path={`/recap/${owner.id}`} label="🔗 결산 링크 복사" />
+            <ShareButton path={`/recap/${owner.id}`} label="공유" />
           </div>
           <HouseNav />
         </>
@@ -102,7 +102,7 @@ export default function RecapView() {
           </div>
           <div>
             <b>{reviewCount}편</b>
-            <span>박제한 후기</span>
+            <span>쓴 후기</span>
           </div>
           {bucketVisible && (
             <div>
@@ -149,7 +149,7 @@ export default function RecapView() {
 
         {mostStamped && stampCount(mostStamped.id) > 0 && (
           <p className="recap-foot">
-            🖍 이웃들과 가장 많이 함께 읽은 책은 <b>『{app.getBook(mostStamped.bookId).title}』</b> (도장 {stampCount(mostStamped.id)}개)
+            이웃들과 가장 많이 함께 읽은 책은 <b>『{app.getBook(mostStamped.bookId).title}』</b> (도장 {stampCount(mostStamped.id)}개)
           </p>
         )}
       </article>

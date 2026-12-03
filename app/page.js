@@ -29,36 +29,36 @@ function Onboarding() {
       label: "내 눈사람 고르기",
       action: (
         <Link className="btn small" href="/settings">
-          고르러 가기
+          고르기
         </Link>
       ),
     },
     {
       done: myCount >= 3,
-      label: `내 서재에 올해 읽은 책 3권 꽂기 (${Math.min(myCount, 3)}/3)`,
+      label: `올해 읽은 책 3권 추가하기 (${Math.min(myCount, 3)}/3)`,
       action: (
         <button className="btn primary small" onClick={() => setAddOpen(true)}>
-          책 꽂기
+          추가
         </button>
       ),
     },
     {
       done: app.onboardingState.visitedNeighbor,
-      label: "이웃 서재에 놀러 가기",
+      label: "이웃 집 구경하기",
       action: (
         <Link className="btn small" href={`/shelf/${neighborId}`}>
-          놀러 가기
+          가기
         </Link>
       ),
     },
-    { done: stamped, label: "이웃 책에 “나도 읽었어” 도장 찍기", action: <span className="hint">이웃 서재에서 카드를 뒤집어 보세요</span> },
+    { done: stamped, label: "이웃 책에 “나도 읽었어” 누르기", action: <span className="hint">책 표지를 눌러 보세요</span> },
   ];
   const doneCount = steps.filter((s) => s.done).length;
 
   return (
     <section className="panel onboarding" aria-label="시작 안내">
       <div className="onboarding-head">
-        <b>{doneCount === steps.length ? "🎉 이사 완료! 이제 마을을 마음껏 즐겨요" : `🏡 마을에 온 걸 환영해요 · ${doneCount}/${steps.length}`}</b>
+        <b>{doneCount === steps.length ? "준비 끝! 마을을 즐겨요 🎉" : `시작하기 ${doneCount}/${steps.length}`}</b>
         <button className="icon-btn" onClick={() => app.setOnboarding({ dismissed: true })} aria-label="안내 닫기">
           ✕
         </button>
@@ -107,7 +107,7 @@ export default function VillagePage() {
   return (
     <>
       <h1 className="page-title">{me.name}의 마을</h1>
-      <p className="page-desc">집을 누르면 서재로 들어가요. 팔로우하면 마을에 집이 하나 더 생겨요.</p>
+      <p className="page-desc">집을 누르면 그 사람의 서재로 들어가요.</p>
 
       <Onboarding />
 
@@ -117,7 +117,7 @@ export default function VillagePage() {
           className="search-input"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="닉네임으로 이웃 찾기"
+          placeholder="이웃 찾기"
           aria-label="이웃 찾기"
         />
         <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="집 순서">
@@ -148,13 +148,13 @@ export default function VillagePage() {
         <Tree />
         <div className="ground" />
       </section>
-      <p className="legend">굴뚝에 연기가 나는 집은 일주일 안에 새 책이나 후기가 올라온 집이에요.</p>
+      <p className="legend">굴뚝에 연기가 나는 집 = 최근 새 책이 있는 집</p>
 
       {neighbors.length > 0 && (
         <>
           <h2 className="section-title">{query ? "마을 밖에서 찾은 이웃" : "이웃 동네"}</h2>
           <p className="page-desc" style={{ marginBottom: 12 }}>
-            놀러 가 보고 마음에 들면 팔로우해서 내 마을로 초대해요.
+            팔로우하면 내 마을로 이사 와요.
           </p>
           <div className="neighbors">
             {neighbors.map(({ user, overlap }) => (

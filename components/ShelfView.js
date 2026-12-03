@@ -81,24 +81,24 @@ export default function ShelfView() {
           {isMe ? (
             <>
               <button className="btn primary" onClick={() => setAddOpen(true)}>
-                ＋ 책 꽂기
+                ＋ 책 추가
               </button>
-              <ShareButton path={`/shelf/${owner.id}`} label="🔗 내 서재 링크" />
+              <ShareButton path={`/shelf/${owner.id}`} label="공유" />
             </>
           ) : iBlocked ? null : (
             <>
               <button
                 className={`btn ${following ? "" : "primary"}`}
-                onClick={() => (following ? setConfirm("unfollow") : (app.toggleFollow(owner.id), toast(`${owner.name}님 집이 내 마을에 생겼어요 🏠`)))}
+                onClick={() => (following ? setConfirm("unfollow") : (app.toggleFollow(owner.id), toast(`${owner.name}님 집이 내 마을에 생겼어요`)))}
               >
-                {following ? "✓ 마을 주민" : "팔로우하고 마을에 초대"}
+                {following ? "팔로잉" : "팔로우"}
               </button>
               {app.canRecommendTo(owner.id) && (
                 <button className="btn" onClick={() => setRecOpen(true)}>
-                  💌 책 추천
+                  추천
                 </button>
               )}
-              <button className="btn icon" onClick={() => setMenuOpen(true)} aria-label="더 보기">
+              <button className="btn icon" onClick={() => setMenuOpen(true)} aria-label="더 보기" title="더 보기">
                 ⋯
               </button>
             </>
@@ -117,7 +117,8 @@ export default function ShelfView() {
         </div>
       ) : (
         <>
-          {!isMe && !friend && following && <p className="notice">맞팔이 되면 책 추천을 주고받을 수 있어요.</p>}
+          {!isMe && !following && <p className="notice">팔로우하면 내 마을에 이 집이 생겨요.</p>}
+          {!isMe && !friend && following && <p className="notice">서로 팔로우하면 책을 추천할 수 있어요.</p>}
 
           {years.length > 1 && (
             <div className="year-tabs" role="tablist">
@@ -132,10 +133,12 @@ export default function ShelfView() {
           {/* 서재 안: 따뜻한 조명 아래 책장 */}
           <div className="study">
             <div className="study-head">
-              <h2>{shownYear ?? new Date().getFullYear()} 서재 {yearItems.length > 0 && <small>· {yearItems.length}권</small>}</h2>
+              <h2>
+                {shownYear ?? new Date().getFullYear()} 서재 {yearItems.length > 0 && <small>· {yearItems.length}권 · 표지를 누르면 뒤집혀요</small>}
+              </h2>
               {!isMe && items && (
                 <Link className="link-btn light" href={`/recap/${owner.id}`}>
-                  📊 결산 보기
+                  결산
                 </Link>
               )}
             </div>
@@ -144,9 +147,9 @@ export default function ShelfView() {
             ) : yearItems.length === 0 ? (
               isMe ? (
                 <div className="empty-study">
-                  <p>아직 서재가 비어 있어요. 올해 읽은 책부터 한 권씩 꽂아 볼까요?</p>
+                  <p>아직 서재가 비어 있어요. 올해 읽은 책을 추가해 보세요.</p>
                   <button className="btn primary" onClick={() => setAddOpen(true)}>
-                    ＋ 첫 책 꽂기
+                    ＋ 책 추가
                   </button>
                 </div>
               ) : (
@@ -159,7 +162,7 @@ export default function ShelfView() {
 
           {!isMe && (
             <>
-              <h2 className="section-title">{owner.name}의 2027 도서 버킷리스트</h2>
+              <h2 className="section-title">{owner.name}의 2027 버킷리스트</h2>
               {!bucketVisible ? (
                 <p className="locked">🔒 버킷리스트는 비공개예요</p>
               ) : bucket.length === 0 ? (
@@ -195,12 +198,12 @@ export default function ShelfView() {
       {/* ⋯ 더 보기: 링크 복사 · 신고 · 차단 */}
       <Sheet open={menuOpen} onClose={() => setMenuOpen(false)} title={`${owner.name}의 집`}>
         <div className="menu-list">
-          <ShareButton path={`/shelf/${owner.id}`} label="🔗 이 서재 링크 복사" className="menu-item" />
+          <ShareButton path={`/shelf/${owner.id}`} label="링크 복사" className="menu-item" />
           <button className="menu-item" onClick={() => { setMenuOpen(false); setReportOpen(true); }}>
-            🚩 신고하기
+            신고
           </button>
           <button className="menu-item danger" onClick={() => { setMenuOpen(false); setConfirm("block"); }}>
-            🚫 차단하기
+            차단
           </button>
         </div>
       </Sheet>
@@ -232,7 +235,7 @@ export default function ShelfView() {
                 toast("신고가 접수됐어요. 확인 후 조치할게요");
               }}
             >
-              신고 보내기
+              신고
             </button>
           </div>
         </div>

@@ -65,7 +65,7 @@ function ItemDetail({ item, onClose }) {
         {item.oneLine && <p className="detail-oneline">“{item.oneLine}”</p>}
 
         {/* 도장 */}
-        <h3 className="mini-title">나도 읽었어 도장 {itemStamps.length > 0 && `· ${itemStamps.length}`}</h3>
+        <h3 className="mini-title">“나도 읽었어” 도장 {itemStamps.length > 0 && itemStamps.length}</h3>
         <div className="stamp-row">
           {itemStamps.length === 0 && <span className="hint">아직 도장이 없어요</span>}
           {itemStamps.map((s) => (
@@ -81,17 +81,17 @@ function ItemDetail({ item, onClose }) {
           <div className="memo">
             <span className="tape" />
             <p>{review.text}</p>
-            {review.requestedBy.length > 0 && <small>{review.requestedBy.map(stampName).join(", ")} 님의 신청으로 박제됨</small>}
+            {review.requestedBy.length > 0 && <small>{review.requestedBy.map(stampName).join(", ")} 님이 요청한 후기</small>}
           </div>
         )}
         {!review && !isMine && <p className="hint">아직 후기가 없어요.</p>}
         {isMine && requests.length > 0 && (
-          <p className="waiting-line">💌 {requests.map((r) => stampName(r.userId)).join(", ")} 님이 후기를 기다려요</p>
+          <p className="waiting-line">{requests.map((r) => stampName(r.userId)).join(", ")} 님이 후기를 요청했어요</p>
         )}
 
         {isMine && writing && (
           <div className="form">
-            <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={5} placeholder="후기를 남기면 카드에 박제돼요" autoFocus />
+            <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={5} placeholder="후기를 쓰면 카드에 붙어요" autoFocus />
             <div className="row-end">
               <button className="btn ghost" onClick={() => setWriting(false)}>
                 취소
@@ -102,10 +102,10 @@ function ItemDetail({ item, onClose }) {
                 onClick={() => {
                   app.saveReview(item.id, draft.trim());
                   setWriting(false);
-                  toast(requests.length ? "후기를 박제하고 신청한 분들께 알렸어요 📌" : "후기를 박제했어요 📌");
+                  toast(requests.length ? "저장했어요. 요청한 분들께 알렸어요" : "저장했어요");
                 }}
               >
-                {review ? "고친 후기 저장" : "후기 박제하기"}
+                저장
               </button>
             </div>
           </div>
@@ -114,7 +114,7 @@ function ItemDetail({ item, onClose }) {
         {isMine && !writing && (
           <div className="btn-row">
             <button className="btn primary" onClick={() => { setDraft(review?.text ?? ""); setWriting(true); }}>
-              {review ? "✏️ 후기 고치기" : "✏️ 후기 쓰기"}
+              {review ? "후기 수정" : "후기 작성"}
             </button>
             {review && (
               <>
@@ -125,12 +125,12 @@ function ItemDetail({ item, onClose }) {
                 >
                   {Object.entries(VISIBILITY).map(([k, v]) => (
                     <option key={k} value={k}>
-                      후기 {v.icon} {v.label}
+                      {v.icon} {v.label}
                     </option>
                   ))}
                 </select>
                 <button className="btn ghost" onClick={() => setConfirm("deleteReview")}>
-                  후기 지우기
+                  삭제
                 </button>
               </>
             )}
@@ -141,40 +141,39 @@ function ItemDetail({ item, onClose }) {
         {!isMine && (
           <div className="btn-row">
             <button className={`btn ${iStamped ? "stamped" : "primary"}`} onClick={stamp}>
-              🖍 {iStamped ? "도장 찍었어요" : "나도 읽었어"}
+              {iStamped ? "읽음 ✓" : "나도 읽었어"}
             </button>
             {!review && app.canRequestReview(item) && (
               <button className={`btn ${iRequested ? "stamped" : ""}`} onClick={() => app.toggleReviewRequest(item.id)}>
-                🙋 {iRequested ? "후기 신청함" : "후기 궁금해요!"}
+                {iRequested ? "요청함 ✓" : "후기 요청"}
               </button>
             )}
             {!inMyShelf && !app.inBucket(book.id) && (
-              <button className="btn" onClick={() => { app.addToBucket(book); toast("2027 버킷리스트에 담았어요"); }}>
-                📚 버킷리스트에 담기
+              <button className="btn" onClick={() => { app.addToBucket(book); toast("읽고 싶은 책에 담았어요"); }}>
+                읽고 싶어요
               </button>
             )}
           </div>
         )}
         {iStamped && !inMyShelf && (
           <p className="hint">
-            내 서재엔 아직 없어요.{" "}
             <button className="link-btn" onClick={() => setAddMine(true)}>
-              내 서재에도 꽂기
+              내 서재에도 추가
             </button>
           </p>
         )}
 
         <div className="detail-foot">
           <Link href={`/book/${book.id}`} onClick={onClose} className="link-btn">
-            이 책을 읽은 이웃·후기 모아 보기 →
+            이 책 더 보기
           </Link>
           <button className="link-btn" onClick={() => setRecommendOpen(true)}>
-            💌 친구에게 추천
+            추천
           </button>
           {isMine && (
             <>
               <button className="link-btn" onClick={() => setEditInfo(true)}>
-                정보 고치기 ({VISIBILITY[item.visibility].icon} {VISIBILITY[item.visibility].label})
+                수정
               </button>
               <button className="link-btn danger" onClick={() => setConfirm("remove")}>
                 서재에서 빼기
@@ -185,7 +184,7 @@ function ItemDetail({ item, onClose }) {
       </div>
 
       <AddBookSheet open={editInfo} onClose={() => setEditInfo(false)} item={item} />
-      <AddBookSheet open={addMine} onClose={() => setAddMine(false)} book={book} title="내 서재에도 꽂을까요?" />
+      <AddBookSheet open={addMine} onClose={() => setAddMine(false)} book={book} title="내 서재에도 추가할까요?" />
       <RecommendSheet open={recommendOpen} onClose={() => setRecommendOpen(false)} book={book} />
       <ConfirmSheet
         open={confirm === "remove"}

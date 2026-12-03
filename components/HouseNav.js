@@ -10,10 +10,10 @@ export default function HouseNav() {
   const pathname = usePathname();
   const inbox = app.recommendations.filter((r) => r.to === app.me && r.from !== app.me && r.status === "inbox").length;
   const rooms = [
-    { href: `/shelf/${app.me}`, label: "📚 서재" },
-    { href: "/bucket", label: "📋 버킷리스트", count: inbox },
-    { href: `/recap/${app.me}`, label: "📊 2026 결산" },
-    { href: "/settings", label: "⚙️ 설정" },
+    { href: `/shelf/${app.me}`, label: "서재" },
+    { href: "/bucket", label: "버킷리스트", count: inbox },
+    { href: `/recap/${app.me}`, label: "결산" },
+    { href: "/settings", label: "설정" },
   ];
   return (
     <nav className="house-nav" aria-label="내 집 메뉴">

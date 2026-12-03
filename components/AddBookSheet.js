@@ -16,7 +16,7 @@ const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 export default function AddBookSheet({ open, onClose, book: givenBook, item, onSaved, title }) {
   return (
-    <Sheet open={open} onClose={onClose} title={title ?? (item ? "책 정보 고치기" : "내 서재에 책 꽂기")}>
+    <Sheet open={open} onClose={onClose} title={title ?? (item ? "수정" : "책 추가")}>
       {/* 열 때마다 입력칸을 새로 시작하도록 key를 줘요 */}
       {open && <AddBookForm key={item?.id ?? givenBook?.id ?? "new"} givenBook={givenBook} item={item} onClose={onClose} onSaved={onSaved} />}
     </Sheet>
@@ -39,10 +39,10 @@ function AddBookForm({ givenBook, item, onClose, onSaved }) {
   function save() {
     if (item) {
       app.updateShelfItem(item.id, { month, rating, oneLine: oneLine.trim(), visibility });
-      toast("고쳤어요");
+      toast("저장했어요");
     } else {
       app.addShelfItem({ book, month, rating, oneLine: oneLine.trim(), visibility });
-      toast(`『${book.title}』을 서재에 꽂았어요 📚`);
+      toast(`『${book.title}』 추가했어요`);
     }
     onSaved?.();
     onClose();
@@ -59,7 +59,7 @@ function AddBookForm({ givenBook, item, onClose, onSaved }) {
           <small>{book.author}</small>
           {!item && !givenBook && (
             <button className="link-btn" onClick={() => setBook(null)}>
-              다른 책 고르기
+              다시 고르기
             </button>
           )}
         </div>
@@ -117,7 +117,7 @@ function AddBookForm({ givenBook, item, onClose, onSaved }) {
           취소
         </button>
         <button className="btn primary" onClick={save}>
-          {item ? "저장" : "서재에 꽂기"}
+          {item ? "저장" : "추가"}
         </button>
       </div>
     </div>

@@ -11,7 +11,7 @@ export function siteUrl(path) {
   return base.replace(/\/$/, "") + path;
 }
 
-export default function ShareButton({ path, label = "🔗 링크 복사", className = "btn" }) {
+export default function ShareButton({ path, label = "공유", className = "btn" }) {
   const toast = useToast();
   const [fallback, setFallback] = useState(false);
   const url = siteUrl(path);
@@ -19,7 +19,7 @@ export default function ShareButton({ path, label = "🔗 링크 복사", classN
   async function copy() {
     try {
       await navigator.clipboard.writeText(url);
-      toast("링크를 복사했어요. 유튜브 댓글에 붙여 넣어 보세요!");
+      toast("링크를 복사했어요");
     } catch {
       setFallback(true);
     }
