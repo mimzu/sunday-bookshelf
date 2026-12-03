@@ -1,19 +1,15 @@
 "use client";
 
+// 위쪽 메뉴는 딱 세 개: 마을 · 우편함 · 내 집
+// 버킷리스트·결산·설정은 "내 집" 안에서 찾을 수 있어요 (HouseNav).
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 
-const MENU = [
-  { href: "/", label: "마을" },
-  { href: "/bucket", label: "추천함·버킷리스트" },
-  { href: "/settings", label: "공개 설정" },
-];
-
 export default function Header() {
   const app = useApp();
   const pathname = usePathname();
-  const inbox = app.recommendations.filter((r) => r.to === app.currentUser && r.status === "inbox").length;
+  const myHome = ["/shelf/" + app.me, "/bucket", "/settings", "/recap/" + app.me].includes(pathname);
 
   return (
     <header className="header">
@@ -21,14 +17,14 @@ export default function Header() {
         일요 서재 마을 <span>2026</span>
       </Link>
       <nav>
-        {MENU.map((m) => (
-          <Link key={m.href} href={m.href} className={pathname === m.href ? "active" : ""}>
-            {m.label}
-            {m.href === "/bucket" && inbox > 0 && <span className="dot">{inbox}</span>}
-          </Link>
-        ))}
-        <Link href={`/shelf/${app.currentUser}`} className="me">
-          내 서재
+        <Link href="/" className={pathname === "/" ? "active" : ""}>
+          마을
+        </Link>
+        <Link href="/mailbox" className={pathname === "/mailbox" ? "active" : ""}>
+          우편함{app.unreadCount > 0 && <span className="dot">{app.unreadCount}</span>}
+        </Link>
+        <Link href={`/shelf/${app.me}`} className={myHome ? "active" : ""}>
+          내 집
         </Link>
       </nav>
     </header>

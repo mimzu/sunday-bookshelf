@@ -92,3 +92,35 @@
 /* 이웃 동네용 작은 집 */
 .small { width: 96px; transform: scale(0.8); transform-origin: top center; }
 .small:hover { transform: scale(0.8) translateY(-4px); }
+
+/* 굴뚝 연기: 최근 활동한 집 */
+.smoke {
+  position: absolute;
+  top: -22px;
+  right: 18px;
+  width: 20px;
+  height: 30px;
+  pointer-events: none;
+}
+.smoke i {
+  position: absolute;
+  bottom: 0;
+  left: 4px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(230, 236, 245, 0.55);
+  animation: puff 3.6s ease-out infinite;
+  opacity: 0;
+}
+.smoke i:nth-child(2) { animation-delay: 1.2s; }
+.smoke i:nth-child(3) { animation-delay: 2.4s; }
+@keyframes puff {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translate(8px, -26px) scale(1.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smoke i { animation: none; opacity: 0.5; }
+  .smoke i:nth-child(2), .smoke i:nth-child(3) { display: none; }
+}

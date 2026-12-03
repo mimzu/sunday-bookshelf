@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import "./globals.css";
 import { AppProvider } from "@/components/AppProvider";
+import { ToastProvider } from "@/components/Toast";
 import Header from "@/components/Header";
 import Snow from "@/components/Snow";
 
@@ -15,11 +16,16 @@ export default function RootLayout({ children }) {
       <body>
         <Snow />
         <AppProvider>
-          {/* 헤더도 지금 주소(usePathname)를 읽어서 Suspense로 감싸요 */}
-          <Suspense fallback={<div className="header" />}>
-            <Header />
-          </Suspense>
-          <main className="main">{children}</main>
+          <ToastProvider>
+            {/* 헤더도 지금 주소(usePathname)를 읽어서 Suspense로 감싸요 */}
+            <Suspense fallback={<div className="header" />}>
+              <Header />
+            </Suspense>
+            {/* 화면 내용은 브라우저에 저장된 데이터·현재 시간으로 그려서 Suspense로 감싸요 */}
+            <main className="main">
+              <Suspense fallback={<p className="locked">마을을 불러오는 중…</p>}>{children}</Suspense>
+            </main>
+          </ToastProvider>
         </AppProvider>
       </body>
     </html>
