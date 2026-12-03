@@ -13,7 +13,7 @@ const SEND_OPTIONS = [
 
 const DETAIL_ROWS = [
   { key: "reviews", title: "내 후기", desc: "카드에 박제된 후기를 누가 볼 수 있는지", options: LEVEL_OPTIONS },
-  { key: "bucket", title: "2027 버킷리스트", desc: "내 책장 페이지의 버킷리스트", options: LEVEL_OPTIONS },
+  { key: "bucket", title: "2027 버킷리스트", desc: "내 서재 페이지의 버킷리스트", options: LEVEL_OPTIONS },
   { key: "stamps", title: "내 도장 이름", desc: "다른 사람 카드에 내 이름이 보일지 (숨기면 '익명'으로 표시)", options: LEVEL_OPTIONS },
   { key: "acceptReviewRequests", title: "후기 신청 받기", desc: "누가 내 책에 '후기 궁금해요'를 누를 수 있는지", options: SEND_OPTIONS },
   { key: "acceptRecommendations", title: "책 추천 받기", desc: "누가 나에게 추천 쪽지를 보낼 수 있는지", options: SEND_OPTIONS },
@@ -48,8 +48,8 @@ export default function SettingsPage() {
 
       <div className="panel">
         <Row
-          title="내 책장 전체"
-          desc="책장 자체를 누가 볼 수 있는지 (책마다 따로 바꾸려면 카드 뒷면에서)"
+          title="내 서재 전체"
+          desc="서재에 누가 들어올 수 있는지 (책마다 따로 바꾸려면 카드 뒷면에서)"
           value={s.shelf}
           options={LEVEL_OPTIONS}
           onChange={(v) => app.updateSetting("shelf", v)}

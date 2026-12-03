@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 
 const MENU = [
-  { href: "/", label: "책장" },
+  { href: "/", label: "마을" },
   { href: "/bucket", label: "추천함·버킷리스트" },
   { href: "/settings", label: "공개 설정" },
 ];
@@ -18,7 +18,7 @@ export default function Header() {
   return (
     <header className="header">
       <Link href="/" className="logo">
-        일요 책장 <span>2026</span>
+        일요 서재 마을 <span>2026</span>
       </Link>
       <nav>
         {MENU.map((m) => (
@@ -28,7 +28,7 @@ export default function Header() {
           </Link>
         ))}
         <Link href={`/shelf/${app.currentUser}`} className="me">
-          내 책장
+          내 서재
         </Link>
       </nav>
     </header>

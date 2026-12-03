@@ -15,14 +15,14 @@ export default function Shelf({ ownerId, showOwner = true }) {
       {showOwner && (
         <h2 className="shelf-title">
           <Link href={`/shelf/${owner.id}`}>
-            {owner.name}의 2026 책장 {owner.isCreator && <span className="creator">미무주 채널</span>}
+            {owner.name}의 2026 서재 {owner.isCreator && <span className="creator">미무주 채널</span>}
           </Link>
         </h2>
       )}
       {items === null ? (
-        <p className="locked">🔒 책장은 서로 팔로우하면 볼 수 있어요</p>
+        <p className="locked">🔒 이 서재는 서로 팔로우하면 들어갈 수 있어요</p>
       ) : items.length === 0 ? (
-        <p className="locked">아직 꽂힌 책이 없어요</p>
+        <p className="locked">아직 책장이 비어 있어요</p>
       ) : (
         <div className="shelf-grid">
           {items.map((item) => (

@@ -1,33 +1,74 @@
-/* ── 색과 글꼴: 따뜻한 종이 느낌 ── */
+/* ── 색과 글꼴: 눈 내리는 크리스마스 밤 ── */
 :root {
-  --paper: #f6f0e4;
-  --paper-dark: #ece3d0;
+  /* 밤하늘 */
+  --night-top: #0e1424;
+  --night-bottom: #1c2741;
+  --text: #ece8e1;
+  --text-soft: #9ea7ba;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-line: rgba(255, 255, 255, 0.12);
+  --snow: #eef2f7;
+  --warm: #f4cd7a; /* 창문 불빛 */
+
+  /* 종이(카드·쪽지) 위에서 쓰는 색 */
   --ink: #3a2e25;
   --ink-soft: #8a7b6c;
   --line: #d9ccb6;
   --stamp: #c8553d; /* 인주 빨강 */
+
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   --font-serif: "Gowun Batang", "Nanum Myeongjo", "Apple Myungjo", serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+html { background: var(--night-bottom); }
+
 body {
-  background: var(--paper);
-  color: var(--ink);
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--night-top) 0%, var(--night-bottom) 100%) fixed;
+  color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.5;
 }
 
 a { color: inherit; text-decoration: none; }
 
+/* ── 눈 ── */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none; /* 눈 때문에 클릭이 막히지 않게 */
+  overflow: hidden;
+  z-index: 0;
+}
+.snow span {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: var(--snow);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes snowfall {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(var(--drift), 50vh); }
+  100% { transform: translate(0, 105vh); }
+}
+/* 움직임 줄이기 설정을 켠 사람에게는 눈을 멈춰요 */
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
+
 /* ── 헤더 ── */
 .header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  background: rgba(14, 20, 36, 0.75);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--glass-line);
   padding: 12px 20px;
   display: flex;
   flex-wrap: wrap;
@@ -35,11 +76,11 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   justify-content: space-between;
 }
-.logo { font-family: var(--font-serif); font-size: 20px; font-weight: 700; }
-.logo span { color: var(--stamp); }
+.logo { font-family: var(--font-serif); font-size: 19px; font-weight: 700; }
+.logo span { color: var(--warm); }
 .header nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
-.header nav a { color: var(--ink-soft); }
-.header nav a.active, .header nav a.me { color: var(--ink); font-weight: 700; }
+.header nav a { color: var(--text-soft); }
+.header nav a.active, .header nav a.me { color: var(--text); font-weight: 700; }
 .dot {
   margin-left: 4px;
   background: var(--stamp);
@@ -49,14 +90,72 @@ a { color: inherit; text-decoration: none; }
   font-size: 11px;
 }
 
-.main { max-width: 960px; margin: 0 auto; padding: 24px 20px 80px; }
+.main {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
 
 .page-title { font-family: var(--font-serif); font-size: 26px; margin-bottom: 4px; }
-.page-desc { color: var(--ink-soft); margin-bottom: 24px; }
-.section-title { font-family: var(--font-serif); font-size: 18px; margin: 32px 0 12px; }
+.page-desc { color: var(--text-soft); margin-bottom: 24px; font-size: 15px; }
+.section-title { font-family: var(--font-serif); font-size: 18px; margin: 40px 0 8px; }
+.back { display: inline-block; color: var(--text-soft); font-size: 14px; margin-bottom: 14px; }
+.tag { font-family: var(--font-sans); font-size: 13px; font-weight: 400; color: var(--text-soft); }
+
+/* ── 마을 ── */
+.village {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px 26px;
+  padding: 36px 16px 64px;
+}
+.lot { position: relative; z-index: 1; }
+/* 눈 덮인 언덕 */
+.ground {
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  bottom: 0;
+  height: 56px;
+  background: linear-gradient(180deg, #dfe6ef 0%, #c9d3e0 100%);
+  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
+  opacity: 0.9;
+}
+/* 작은 전나무 */
+.tree {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+  margin-bottom: 30px;
+  width: calc(44px * var(--s));
+  height: calc(70px * var(--s));
+  background: #2f4a3e;
+  clip-path: polygon(50% 0, 78% 38%, 66% 38%, 92% 72%, 58% 72%, 58% 100%, 42% 100%, 42% 72%, 8% 72%, 34% 38%, 22% 38%);
+}
+.neighbors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+/* ── 서재 안 ── */
+.study {
+  position: relative;
+  padding: 28px 20px 8px;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(244, 205, 122, 0.16), transparent 60%),
+    linear-gradient(180deg, #2c241f, #231c18);
+  border: 1px solid rgba(244, 205, 122, 0.12);
+}
 
 /* ── 책장 ── */
-.shelf { margin-bottom: 36px; }
+.shelf { margin-bottom: 20px; }
 .shelf-title { font-family: var(--font-serif); font-size: 18px; margin-bottom: 12px; }
 .creator {
   font-family: var(--font-sans);
@@ -71,10 +170,11 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 18px;
-  padding-bottom: 14px;
-  border-bottom: 10px solid var(--paper-dark); /* 책장 선반 */
+  padding-bottom: 12px;
+  border-bottom: 12px solid #7a5536; /* 나무 선반 */
+  box-shadow: 0 14px 0 -4px rgba(0, 0, 0, 0.25);
 }
-.locked { color: var(--ink-soft); padding: 20px 0; }
+.locked { color: var(--text-soft); padding: 20px 0; }
 
 /* ── 가짜 표지 ── */
 .cover-fake {
@@ -93,39 +193,41 @@ a { color: inherit; text-decoration: none; }
 .cover-small .cover-author { font-size: 10px; }
 .cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-/* ── 공통 버튼·카드 ── */
+/* ── 공통 버튼·패널 ── */
 .btn {
   font: inherit;
-  border: 1px solid var(--ink);
-  background: transparent;
+  font-size: 14px;
+  color: var(--text);
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
   border-radius: 999px;
   padding: 8px 16px;
   cursor: pointer;
 }
-.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--warm); border-color: var(--warm); color: #2a2118; font-weight: 700; }
 .btn:disabled { opacity: 0.4; cursor: default; }
 
 .panel {
-  background: #fffdf8;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
   padding: 16px;
 }
 
 /* ── 프로필 ── */
-.profile { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.profile { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
 .profile h1 { font-family: var(--font-serif); font-size: 26px; }
-.profile p { color: var(--ink-soft); }
-.profile-actions { display: flex; gap: 8px; }
+.profile p { color: var(--text-soft); }
+.profile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-/* ── 추천 쪽지(편지 봉투) ── */
+/* ── 추천 쪽지(편지 봉투) : 종이 느낌 유지 ── */
 .letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .letter {
   display: grid;
   grid-template-columns: 64px 1fr;
   gap: 12px;
   background: #fffdf8;
-  border: 1px solid var(--line);
+  color: var(--ink);
   border-radius: 6px;
   padding: 12px;
   position: relative;
@@ -142,7 +244,8 @@ a { color: inherit; text-decoration: none; }
 .letter-body { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
 .letter-from { color: var(--ink-soft); font-size: 12px; }
 .letter-actions { display: flex; gap: 6px; margin-top: auto; }
-.letter-actions .btn { padding: 4px 10px; font-size: 12px; }
+.letter .btn { color: var(--ink); border-color: var(--ink); background: transparent; padding: 4px 10px; font-size: 12px; }
+.letter .btn.primary { background: var(--ink); color: #fffdf8; }
 .letter.done { opacity: 0.55; }
 
 /* ── 설정 ── */
@@ -152,15 +255,29 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: 12px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--glass-line);
 }
 .setting-row:last-child { border-bottom: none; }
-.setting-row small { display: block; color: var(--ink-soft); }
-.setting-row select { font: inherit; padding: 4px; }
-details summary { cursor: pointer; margin-top: 20px; color: var(--ink-soft); }
+.setting-row small { display: block; color: var(--text-soft); }
+select, input {
+  font: inherit;
+  color: var(--ink);
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+details summary { cursor: pointer; margin-top: 20px; color: var(--text-soft); }
 
 /* ── 추천 보내기 폼 ── */
-.form { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-.form select, .form input { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.form { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 20px; }
 
-.notice { font-size: 13px; color: var(--ink-soft); margin-top: 12px; }
+.notice { font-size: 13px; color: var(--text-soft); margin: 0 0 14px; }
+
+/* ── 휴대폰 ── */
+@media (max-width: 560px) {
+  .village { gap: 10px 4px; padding: 24px 0 56px; }
+  .tree { display: none; }
+  .shelf-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .study { padding: 20px 12px 6px; }
+}

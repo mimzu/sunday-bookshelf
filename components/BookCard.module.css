@@ -21,6 +21,7 @@
 .front,
 .back {
   position: absolute;
+  color: var(--ink); /* 종이 위 글씨는 진한 잉크색 */
   inset: 0;
   border-radius: 6px;
   backface-visibility: hidden; /* 뒤집혔을 때 반대쪽 면은 숨겨요 */

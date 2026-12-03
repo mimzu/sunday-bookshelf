@@ -2,6 +2,7 @@
 
 // 한 사람의 책장 화면: /shelf/닉네임 (주소의 닉네임은 useParams로 읽어요)
 import { useState } from "react";
+import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useApp } from "@/components/AppProvider";
 import Shelf from "@/components/Shelf";
@@ -16,7 +17,7 @@ export default function ShelfView() {
   const [note, setNote] = useState("");
   const [sent, setSent] = useState(false);
 
-  if (!owner) return <p className="locked">그런 책장은 없어요 🥲</p>;
+  if (!owner) return <p className="locked">그런 서재는 없어요 🥲</p>;
 
   const isMe = owner.id === app.currentUser;
   const following = app.isFollowing(app.currentUser, owner.id);
@@ -36,17 +37,18 @@ export default function ShelfView() {
 
   return (
     <>
+      <Link href="/" className="back">← 마을로</Link>
       <div className="profile">
         <div>
           <h1>
-            {owner.name} {friend && <small>👥 친구</small>}
+            {owner.name}의 서재 {friend && <small className="tag">👥 친구</small>}
           </h1>
           <p>{owner.bio}</p>
         </div>
         {!isMe && (
           <div className="profile-actions">
             <button className={`btn ${following ? "" : "primary"}`} onClick={() => app.toggleFollow(owner.id)}>
-              {following ? "팔로잉" : "팔로우"}
+              {following ? "팔로잉 · 마을 주민" : "팔로우하고 마을에 초대"}
             </button>
             {app.canRecommendTo(owner.id) && (
               <button className="btn" onClick={() => setShowForm(!showForm)}>
@@ -80,7 +82,10 @@ export default function ShelfView() {
         </div>
       )}
 
-      <Shelf ownerId={owner.id} showOwner={false} />
+      {/* 서재 안: 따뜻한 조명 아래 책장 */}
+      <div className="study">
+        <Shelf ownerId={owner.id} showOwner={false} />
+      </div>
 
       <h2 className="section-title">2027 도서 버킷리스트</h2>
       {!bucketVisible ? (
