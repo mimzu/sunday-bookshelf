@@ -52,6 +52,8 @@ npm run dev
 | 연말결산 | 한 장짜리 결산 카드 + 링크 복사 (영상 캡처용) |
 | 링크 복사 | 내 서재·결산 링크를 복사해서 유튜브 댓글 등에 공유 |
 | 신고·차단 | 남의 집 ⋯ 메뉴. 차단하면 서로 서재·도장·신청·추천이 안 보이고 팔로우가 끊겨요 |
+| 눈사람 | 5종(털모자 독서가·안경 책벌레·귀마개 산책러·리본 낭독가·베레모 작가) 중 하나를 골라요. 소품 색은 내 집 색. 마을의 집 앞, 프로필, 우편함, 결산 카드에 나와요 |
+| 집 색 | 멤버별 고정 색: 미무주 연두민트, 유무주 핑크, 빈이 노랑, 히경이 하늘, 지희 주황 (`lib/looks.js`) |
 | 공개 설정 | 기본 전체공개. 서재 전체 / 책별 / 후기 / 버킷리스트 / 도장 이름 / 받기 설정 |
 
 ## 폴더 구조
@@ -66,16 +68,17 @@ components/
   ShelfView.js           집(서재) 화면           HouseNav.js    내 집 안 메뉴
   BookView.js            책 한 권 화면           RecapView.js   연말결산
   House.js / Snow.js     마을의 집, 내리는 눈    Toast.js / ShareButton.js
+  Snowman.js             눈사람 5종 (SVG)        CharacterPicker.js 눈사람 고르기
 lib/
   mockData.js            가짜 데이터와 기본 공개 설정 (모두 전체공개)
   permissions.js         공개 범위·차단 규칙
   bookSearch.js          책 검색 (서버 → 없으면 목록)
+  looks.js               멤버별 집 색, 눈사람 종류
 supabase/schema.sql      DB 표 설계 + 공개 범위 보안 정책(RLS) 초안
 ```
 
 ## 다음 할 일
 
-1. 디자인 다듬기: 그림책 같은 손그림 분위기, 깔끔한 글씨체, 멤버별 집 색
-2. Supabase 프로젝트 만들고 `supabase/schema.sql` 실행 (알림·차단·신고·별점 표 추가 필요)
-3. 카카오 로그인 연결, `AppProvider.js`의 동작을 Supabase 호출로 바꾸기
-4. Vercel에 배포하고 `NEXT_PUBLIC_SITE_URL` 설정
+1. Supabase 프로젝트 만들고 `supabase/schema.sql` 실행 (알림·차단·신고·별점 표 추가 필요)
+2. 카카오 로그인 연결, `AppProvider.js`의 동작을 Supabase 호출로 바꾸기
+3. Vercel에 배포하고 `NEXT_PUBLIC_SITE_URL` 설정

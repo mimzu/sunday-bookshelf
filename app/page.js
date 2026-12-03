@@ -25,6 +25,15 @@ function Onboarding() {
   const stamped = app.stamps.some((s) => s.userId === app.me);
   const steps = [
     {
+      done: !!app.onboardingState.pickedSnowman,
+      label: "내 눈사람 고르기",
+      action: (
+        <Link className="btn small" href="/settings">
+          고르러 가기
+        </Link>
+      ),
+    },
+    {
       done: myCount >= 3,
       label: `내 서재에 올해 읽은 책 3권 꽂기 (${Math.min(myCount, 3)}/3)`,
       action: (
@@ -49,12 +58,12 @@ function Onboarding() {
   return (
     <section className="panel onboarding" aria-label="시작 안내">
       <div className="onboarding-head">
-        <b>{doneCount === 3 ? "🎉 이사 완료! 이제 마을을 마음껏 즐겨요" : `🏡 마을에 온 걸 환영해요 · ${doneCount}/3`}</b>
+        <b>{doneCount === steps.length ? "🎉 이사 완료! 이제 마을을 마음껏 즐겨요" : `🏡 마을에 온 걸 환영해요 · ${doneCount}/${steps.length}`}</b>
         <button className="icon-btn" onClick={() => app.setOnboarding({ dismissed: true })} aria-label="안내 닫기">
           ✕
         </button>
       </div>
-      {doneCount < 3 && (
+      {doneCount < steps.length && (
         <ol>
           {steps.map((s, i) => (
             <li key={i} className={s.done ? "done" : ""}>
@@ -126,7 +135,6 @@ export default function VillagePage() {
             <div key={u.id} className="lot" style={{ marginTop: i % 2 ? 26 : 0 }}>
               <House
                 user={u}
-                order={residents.indexOf(u)}
                 isMe={u.id === me.id}
                 locked={shelf === null}
                 bookCount={shelf?.length ?? 0}

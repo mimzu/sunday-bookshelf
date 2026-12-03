@@ -2,114 +2,62 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  width: 132px;
+  gap: 4px;
+  width: 150px;
   transition: transform 0.25s ease;
 }
 .house:hover { transform: translateY(-4px); }
+.house:focus-visible { outline: 2px solid var(--warm); outline-offset: 6px; border-radius: 12px; }
 
-.building {
+.scene {
   position: relative;
-  width: 112px;
-  height: 104px;
+  width: 130px;
+  padding-left: 14px; /* 눈사람 자리 */
 }
+.svg { display: block; width: 116px; height: auto; }
 
-/* 지붕: 삼각형 */
-.roof {
+/* 집 앞 눈사람 */
+.snowman {
   position: absolute;
-  top: 6px;
   left: -6px;
-  width: 124px;
-  height: 46px;
-  background: var(--roof);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-/* 지붕 위에 쌓인 눈 */
-.roofSnow {
-  position: absolute;
-  top: 4px;
-  left: 18px;
-  width: 76px;
-  height: 22px;
-  background: #eef2f7;
-  clip-path: polygon(50% 0, 100% 100%, 82% 88%, 64% 100%, 46% 86%, 28% 100%, 0 100%);
-  opacity: 0.92;
-}
-.chimney {
-  position: absolute;
-  top: 8px;
-  right: 22px;
-  width: 12px;
-  height: 22px;
-  background: var(--roof);
-  border-top: 4px solid #eef2f7;
-}
-
-/* 집 몸통 */
-.body {
-  position: absolute;
-  top: 52px;
-  left: 8px;
-  right: 8px;
-  bottom: 0;
-  background: var(--wall);
-  border-radius: 0 0 3px 3px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-around;
-  padding: 0 10px 0;
-}
-
-/* 따뜻하게 불 켜진 창문 */
-.window {
-  align-self: center;
-  width: 20px;
-  height: 18px;
-  border-radius: 2px;
-  background: #f4cd7a;
-  box-shadow: 0 0 14px rgba(244, 205, 122, 0.55);
-  border: 2px solid rgba(0, 0, 0, 0.18);
-}
-.window.dark {
-  background: #2a3148;
-  box-shadow: none;
-}
-.door {
-  width: 18px;
-  height: 30px;
-  background: rgba(0, 0, 0, 0.28);
-  border-radius: 9px 9px 0 0;
+  bottom: -4px;
+  line-height: 0;
 }
 
 .sign {
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 16px;
   color: var(--text);
+  margin-top: 4px;
 }
-.sign em { font-style: normal; font-weight: 400; color: var(--text-soft); }
-.sub { font-size: 11px; color: var(--text-soft); margin-top: -4px; }
+.sign em { font-style: normal; color: var(--text-soft); font-size: 13px; }
+.sub { font-size: 12px; color: var(--text-soft); }
 
 /* 이웃 동네용 작은 집 */
-.small { width: 96px; transform: scale(0.8); transform-origin: top center; }
-.small:hover { transform: scale(0.8) translateY(-4px); }
+.small { width: 112px; }
+.small .scene { width: 96px; padding-left: 10px; }
+.small .svg { width: 86px; }
+.small .sign { font-size: 14px; }
+.small .sub { font-size: 11px; }
 
 /* 굴뚝 연기: 최근 활동한 집 */
 .smoke {
   position: absolute;
-  top: -22px;
-  right: 18px;
+  top: -18px;
+  left: calc(14px + 116px * 0.72);
   width: 20px;
   height: 30px;
   pointer-events: none;
 }
+.small .smoke { left: calc(10px + 86px * 0.72); top: -16px; }
 .smoke i {
   position: absolute;
   bottom: 0;
-  left: 4px;
+  left: 2px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: rgba(230, 236, 245, 0.55);
+  background: rgba(240, 244, 250, 0.6);
   animation: puff 3.6s ease-out infinite;
   opacity: 0;
 }
@@ -117,8 +65,8 @@
 .smoke i:nth-child(3) { animation-delay: 2.4s; }
 @keyframes puff {
   0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
-  20% { opacity: 0.7; }
-  100% { transform: translate(8px, -26px) scale(1.6); opacity: 0; }
+  20% { opacity: 0.75; }
+  100% { transform: translate(8px, -26px) scale(1.7); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .smoke i { animation: none; opacity: 0.5; }

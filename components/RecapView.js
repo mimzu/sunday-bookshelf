@@ -10,6 +10,8 @@ import BookCover from "@/components/BookCover";
 import HouseNav from "@/components/HouseNav";
 import ShareButton from "@/components/ShareButton";
 import { stars } from "@/lib/format";
+import Snowman from "@/components/Snowman";
+import { houseColor } from "@/lib/looks";
 
 const YEAR = new Date().getFullYear();
 
@@ -79,6 +81,9 @@ export default function RecapView() {
     <>
       {header}
       <article className="recap" aria-label={`${owner.name}의 ${YEAR} 독서 결산`}>
+        <span className="recap-snowman">
+          <Snowman type={owner.character} color={houseColor(owner).accent} size={72} />
+        </span>
         <p className="recap-kicker">일요 서재 마을 · {YEAR} 연말결산</p>
         <h2 className="recap-title">
           {owner.name}의 {YEAR}년은

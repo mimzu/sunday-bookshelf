@@ -15,6 +15,8 @@ import RecommendSheet from "@/components/RecommendSheet";
 import ShareButton from "@/components/ShareButton";
 import Sheet, { ConfirmSheet } from "@/components/Sheet";
 import { useToast } from "@/components/Toast";
+import Snowman from "@/components/Snowman";
+import { houseColor } from "@/lib/looks";
 
 const REPORT_REASONS = ["불쾌한 후기·쪽지", "스팸·광고", "도배 (후기 신청·추천 반복)", "사칭", "기타"];
 
@@ -64,11 +66,16 @@ export default function ShelfView() {
         </Link>
       )}
       <div className="profile">
-        <div>
-          <h1>
-            {isMe ? "내 집" : `${owner.name}의 집`} {friend && <small className="tag">👥 친구</small>}
-          </h1>
-          <p>{owner.bio}</p>
+        <div className="who">
+          <span className="avatar">
+            <Snowman type={owner.character} color={houseColor(owner).accent} size={56} />
+          </span>
+          <div>
+            <h1>
+              {isMe ? "내 집" : `${owner.name}의 집`} {friend && <small className="tag">👥 친구</small>}
+            </h1>
+            <p>{owner.bio}</p>
+          </div>
         </div>
         <div className="profile-actions">
           {isMe ? (

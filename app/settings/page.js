@@ -8,6 +8,8 @@ import HouseNav from "@/components/HouseNav";
 import { ConfirmSheet } from "@/components/Sheet";
 import { useToast } from "@/components/Toast";
 import { VISIBILITY } from "@/lib/mockData";
+import CharacterPicker from "@/components/CharacterPicker";
+import { houseColor } from "@/lib/looks";
 
 const LEVEL_OPTIONS = Object.entries(VISIBILITY).map(([value, v]) => ({ value, label: `${v.icon} ${v.label}` }));
 const SEND_OPTIONS = [
@@ -57,6 +59,12 @@ export default function SettingsPage() {
         </div>
       </div>
       <HouseNav />
+
+      <h2 className="section-title" id="snowman">내 눈사람</h2>
+      <p className="hint" style={{ marginBottom: 12 }}>
+        마을에서 내 집 앞에 서 있는 눈사람이에요. 소품 색은 내 집 색({houseColor(app.getUser(app.me)).label})을 따라가요.
+      </p>
+      <CharacterPicker />
 
       <h2 className="section-title">공개 범위</h2>
       <div className="panel">

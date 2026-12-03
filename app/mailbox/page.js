@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useApp } from "@/components/AppProvider";
 import { useStampName } from "@/components/useStampName";
 import { timeAgo } from "@/lib/format";
+import Snowman from "@/components/Snowman";
+import { houseColor } from "@/lib/looks";
 
 export default function MailboxPage() {
   const app = useApp();
@@ -60,7 +62,8 @@ export default function MailboxPage() {
               <li key={n.id} className={unreadIds.has(n.id) ? "unread" : ""}>
                 <Link href={d.href}>
                   <span className="mail-icon" aria-hidden="true">
-                    {d.icon}
+                    <Snowman type={app.getUser(n.from)?.character} color={houseColor(app.getUser(n.from)).accent} size={34} />
+                    <i>{d.icon}</i>
                   </span>
                   <span className="mail-text">
                     {d.text}

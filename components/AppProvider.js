@@ -12,8 +12,8 @@ import { canView, canSend, isFollowing, isFriend, isBlockedBetween } from "@/lib
 import { today } from "@/lib/format";
 
 const AppContext = createContext(null);
-const STORAGE_KEY = "sunday-village-demo-v2";
-const COVER_COLORS = ["#c8553d", "#4f6d7a", "#7a9e7e", "#3d5a80", "#d4a373", "#8e5572", "#5e548e", "#277da1"];
+const STORAGE_KEY = "sunday-village-demo-v3";
+const COVER_COLORS = ["#d8553a", "#5f95c4", "#3e7a52", "#d9a441", "#b5677a", "#6a5a9e", "#4f9a79", "#e5824d"];
 
 // 처음 상태 (가짜 데이터)
 function initialDb() {
@@ -265,6 +265,14 @@ export function AppProvider({ children }) {
     }));
   }
 
+  // ── 내 눈사람 고르기 ──
+  function setCharacter(character) {
+    update((prev) => ({
+      users: prev.users.map((u) => (u.id === prev.currentUser ? { ...u, character } : u)),
+      onboarding: { ...prev.onboarding, [prev.currentUser]: { ...(prev.onboarding[prev.currentUser] ?? {}), pickedSnowman: true } },
+    }));
+  }
+
   // ── 데모 전용 ──
   const switchUser = (id) => update(() => ({ currentUser: id }));
   const resetDemo = () => setDb(initialDb());
@@ -308,6 +316,7 @@ export function AppProvider({ children }) {
     onboardingState,
     setOnboarding,
     updateSetting,
+    setCharacter,
     switchUser,
     resetDemo,
   };

@@ -20,7 +20,7 @@
 .back {
   position: absolute;
   inset: 0;
-  border-radius: 6px;
+  border-radius: 10px;
   backface-visibility: hidden; /* 뒤집혔을 때 반대쪽 면은 숨겨요 */
   -webkit-backface-visibility: hidden;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
@@ -78,7 +78,7 @@
   color: var(--ink);
 }
 .oneLine {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 13px;
   line-height: 1.4;
   display: -webkit-box;
